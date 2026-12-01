@@ -37,5 +37,10 @@ class UserUpdateTest < ActionDispatch::IntegrationTest
     end
     assert_response :unprocessable_entity
     assert_template 'users/edit'
+    # An invalid update that carries a new avatar still re-renders the form
+    patch user_path(@user), params: { user: { name: "",
+                                              avatar: fixture_file_upload("trike.png", "image/png") } }
+    assert_response :unprocessable_entity
+    assert_template 'users/edit'
   end
 end

@@ -6,8 +6,8 @@
     </ul>
 </nav>
 <h1 class="subtitle is-size-1 has-text-centered">Account Settings</h1>
-<div class="container columms <%= @user.avatar.attached? ? nil : "center"%> level">
-    <% if @user.avatar.attached? %>
+<div class="container columms <%= @user.avatar.blob&.persisted? ? nil : "center"%> level">
+    <% if @user.avatar.blob&.persisted? %>
         <div class="column is-4 has-text-centered level-left">
             <%= image_tag(@user.avatar.variant(resize_to_limit: [500, 500])) %>
         </div>

@@ -6,8 +6,8 @@
     </ul>
 </nav>
 <h1 class="is-size-1 subtitle has-text-centered">Edit Post</h1>
-<div class="container columns <%= @post.image.attached? ? nil : "center" %> level">
-    <% if @post.image.attached? %>
+<div class="container columns <%= @post.image.blob&.persisted? ? nil : "center" %> level">
+    <% if @post.image.blob&.persisted? %>
         <div class="column is-4 level-left">
             <%= image_tag(@post.image.variant(resize_to_limit: [450, 450])) %>
         </div>
