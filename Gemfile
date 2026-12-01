@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 ruby "4.0.10"
 
-gem "rails",             "~> 8.0.3"
+gem "rails",             "~> 8.1.4"
 gem "puma",              ">= 6.0"
 gem "propshaft"
 gem "importmap-rails",   "~> 2.0"
@@ -42,7 +42,6 @@ group :development do
 end
 
 group :test do
-  gem "minitest",                 "< 6" # Rails < 8.1 test runner predates Minitest 6
   gem "rails-controller-testing"
   gem "capybara"
   gem "selenium-webdriver"
