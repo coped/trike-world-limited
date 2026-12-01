@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 ruby "4.0.10"
 
-gem "rails",             "~> 7.2.2"
+gem "rails",             "~> 8.0.3"
 gem "puma",              ">= 6.0"
 gem "propshaft"
 gem "importmap-rails",   "~> 2.0"
