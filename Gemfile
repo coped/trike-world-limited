@@ -2,11 +2,11 @@ source "https://rubygems.org"
 
 ruby "4.0.10"
 
-gem "rails",             "~> 7.0.8"
+gem "rails",             "~> 7.1.5"
 gem "puma",              ">= 6.0"
 gem "propshaft"
 gem "importmap-rails",   "~> 2.0"
-gem "turbo-rails",       "~> 1.5"
+gem "turbo-rails",       "~> 2.0"
 gem "dartsass-rails",    "~> 0.5"
 gem "bulma-rails",       "~> 1.0"
 gem "jbuilder"
