@@ -11,7 +11,7 @@
 <div class="container columns center">
     <div class="column is-8">
         <h1 class="subtitle is-size-1 has-text-centered">Reset Password</h1>
-        <%= form_with(url: password_resets_path, local: true) do |f| %>
+        <%= form_with(url: password_resets_path) do |f| %>
             <div class="field">
                 <%= f.label :email, class: "label" %>
                 <div class="control">

@@ -12,6 +12,8 @@ class UserLoginTest < ActionDispatch::IntegrationTest
     assert_template 'sessions/new'
     post login_path, params: { login: { email: "",
                                         password: "" }}
+    assert_response :unprocessable_entity
+    assert_template 'sessions/new'
     assert_not session[:user_id]
     assert_not flash.empty?
     get posts_path
@@ -32,7 +34,9 @@ class UserLoginTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_template 'posts/index'
     assert flash.empty?
-    assert_select "a[href=?]", logout_path
+    assert_select "form[action=?][method=post]", logout_path do
+      assert_select "input[name=_method][value=delete]"
+    end
     delete logout_path
     assert_redirected_to posts_path
     follow_redirect!

@@ -8,7 +8,7 @@
 </div>
 <div class="container columns center">
     <div class="column is-8">
-        <%= form_with(model: @user, url: password_reset_url, local: true) do |f| %>
+        <%= form_with(model: @user, url: password_reset_url) do |f| %>
             <%= hidden_field_tag :email, @user.email %>
 
             <div class="field">

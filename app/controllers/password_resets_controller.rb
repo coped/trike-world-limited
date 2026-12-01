@@ -14,7 +14,7 @@ class PasswordResetsController < ApplicationController
       redirect_to login_path
     else
       flash.now[:warning] = "Email address not found."
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 
@@ -24,13 +24,13 @@ class PasswordResetsController < ApplicationController
   def update
     if reset_params[:password].empty?
       @user.errors.add(:password, "can't be empty")
-      render 'edit'
+      render 'edit', status: :unprocessable_entity
     elsif @user.update(reset_params)
       @user.forget_after_reset
       flash[:info] = "Password successfully updated."
       redirect_to login_path
     else
-      render 'edit'
+      render 'edit', status: :unprocessable_entity
     end
   end
 
