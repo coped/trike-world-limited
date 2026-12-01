@@ -6,6 +6,12 @@ class ActiveSupport::TestCase
   # Run tests in parallel with specified workers
   parallelize(workers: :number_of_processors)
 
+  # Give each parallel worker its own Disk service directory, so one worker's
+  # RemoveUploadedFiles cleanup cannot delete files another worker is reading.
+  parallelize_setup do |worker|
+    ActiveStorage::Blob.service.root = "#{ActiveStorage::Blob.service.root}-#{worker}"
+  end
+
   # Add test fixtures
   fixtures :all
 
@@ -30,7 +36,7 @@ module RemoveUploadedFiles
   private
 
   def remove_uploaded_files
-    FileUtils.rm_rf(Rails.root.join('tmp', 'storage'))
+    FileUtils.rm_rf(ActiveStorage::Blob.service.root)
   end
 end
 

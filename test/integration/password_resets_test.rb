@@ -11,7 +11,12 @@ class PasswordResetsTest < ActionDispatch::IntegrationTest
     assert_template 'password_resets/new'
     # Submit invalid email
     post password_resets_path, params: { email: "" }
+    assert_response :unprocessable_entity
     assert_not flash.empty?
+    assert_template 'password_resets/new'
+    # Submit unknown email
+    post password_resets_path, params: { email: "nobody@example.com" }
+    assert_response :unprocessable_entity
     assert_template 'password_resets/new'
     # Submit valid email
     post password_resets_path, params: { email: @user.email }
@@ -36,18 +41,21 @@ class PasswordResetsTest < ActionDispatch::IntegrationTest
     patch password_reset_path(user.reset_token), params: { email: user.email,
                                                            user: { password:              "foobar",
                                                                    password_confirmation: "foobaz" }}
+    assert_response :unprocessable_entity
     assert_template 'password_resets/edit'
     assert_select "div#error-messages"
     # Submit passwords under minimum char limit
     patch password_reset_path(user.reset_token), params: { email: user.email,
-                                                           user: { password:              "foobar",
-                                                                   password_confirmation: "foobaz" }}
+                                                           user: { password:              "foo",
+                                                                   password_confirmation: "foo" }}
+    assert_response :unprocessable_entity
     assert_template 'password_resets/edit'
     assert_select "div#error-messages"
     # Submit empty passwords
     patch password_reset_path(user.reset_token), params: { email: user.email,
-                                                           user: { password:              "foobar",
-                                                                   password_confirmation: "foobaz" }}
+                                                           user: { password:              "",
+                                                                   password_confirmation: "" }}
+    assert_response :unprocessable_entity
     assert_template 'password_resets/edit'
     assert_select "div#error-messages"
 

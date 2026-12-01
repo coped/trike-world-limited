@@ -27,4 +27,15 @@ class UserUpdateTest < ActionDispatch::IntegrationTest
       patch user_path(@user), params: { user: { name: "An even newer name" }}
     end
   end
+
+  test "invalid user update re-renders the form with 422" do
+    log_in_as(@user)
+    assert_no_changes -> { @user.reload.name } do
+      patch user_path(@user), params: { user: { name: "",
+                                                password: "short",
+                                                password_confirmation: "different" } }
+    end
+    assert_response :unprocessable_entity
+    assert_template 'users/edit'
+  end
 end
