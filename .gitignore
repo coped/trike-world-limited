@@ -30,3 +30,6 @@ trike-features.todo
 
 # Ignore locally uploaded images
 /storage
+
+_bmad/
+_bmad-output/
