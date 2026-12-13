@@ -10,12 +10,16 @@ Rails.application.routes.draw do
   get    '/galleries/twin-turbo', to: 'static_pages#twin_turbo'
   get    '/galleries/misc',       to: 'static_pages#misc'
 
-  get    '/login',  to: 'sessions#new'
-  post   '/login',  to: 'sessions#create'
-  delete '/logout', to: 'sessions#destroy'
-  
-  resources :users, only: [:show, :edit, :update]
-  get '/users/:id/edit_password', to: 'users#edit_password'
-  resources :posts
-  resources :password_resets, only: [:new, :create, :edit, :update]
+  # The blog and its accounts need a database, so they exist only where
+  # config.x.blog_enabled is on (development and test).
+  if Rails.configuration.x.blog_enabled
+    get    '/login',  to: 'sessions#new'
+    post   '/login',  to: 'sessions#create'
+    delete '/logout', to: 'sessions#destroy'
+
+    resources :users, only: [:show, :edit, :update]
+    get '/users/:id/edit_password', to: 'users#edit_password'
+    resources :posts
+    resources :password_resets, only: [:new, :create, :edit, :update]
+  end
 end

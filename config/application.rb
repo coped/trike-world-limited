@@ -33,6 +33,11 @@ module V8Trikes
     # -- all .rb files in that directory are automatically loaded after loading
     # the framework and any gems in your application.
     config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
+
+    # The blog (posts, log in, user accounts, password resets) needs a database,
+    # which production does not have. Its routes and navbar tab appear only in
+    # environments that turn this on (see config/routes.rb).
+    config.x.blog_enabled = false
   end
 end
 

@@ -24,6 +24,9 @@ Rails.application.configure do
   # Store files on Amazon S3.
   config.active_storage.service = :amazon
 
+  # Uploads belong to the blog, which is off here, so don't serve them.
+  config.active_storage.draw_routes = false
+
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   config.assume_ssl = true
 
