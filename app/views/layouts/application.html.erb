@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
 
     <%= csrf_meta_tags %>
@@ -12,8 +12,8 @@
     <%= favicon_link_tag("https://trikeworldlimited.s3-us-west-1.amazonaws.com/misc/favicon.ico") %>
 
     <link href="https://fonts.googleapis.com/css?family=Lora&display=swap" rel="stylesheet"> 
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
   <body class="has-navbar-fixed-top">
@@ -34,11 +34,5 @@
     </section>
     <%= render 'layouts/footer' %>
     <%= debug(params) if Rails.env.development? %>
-    <script>
-      document.querySelector(".navbar-burger").addEventListener("click", () => {
-        document.querySelector(".navbar-burger").classList.toggle("is-active");
-        document.querySelector(".navbar-menu").classList.toggle("is-active");
-      });
-    </script>
   </body>
 </html>

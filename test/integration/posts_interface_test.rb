@@ -19,6 +19,8 @@ class PostsInterfaceTest < ActionDispatch::IntegrationTest
     assert_no_difference -> { Post.count } do
       post posts_path, params: { post: { title: "", body: "" } }
     end
+    assert_response :unprocessable_entity
+    assert_template 'posts/new'
     # Submitting valid post
     assert_difference -> { Post.count } do
       post posts_path, params: { post: { title: "A new post!",
@@ -33,6 +35,13 @@ class PostsInterfaceTest < ActionDispatch::IntegrationTest
     # Submitting invalid post update
     assert_no_changes -> { post.title } do
       patch post_path(post), params: { post: { title: "" } }
+      assert_response :unprocessable_entity
+      assert_template 'posts/edit'
+      # An invalid update that carries a new image still re-renders the form
+      patch post_path(post), params: { post: { title: "",
+                                               image: fixture_file_upload("trike.png", "image/png") } }
+      assert_response :unprocessable_entity
+      assert_template 'posts/edit'
       post.reload
     end
     # Submitting valid post update

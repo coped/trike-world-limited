@@ -1,48 +1,43 @@
-source 'https://rubygems.org'
-git_source(:github) { |repo| "https://github.com/#{repo}.git" }
+source "https://rubygems.org"
 
-ruby '2.6.5'
+ruby "4.0.10"
 
-gem 'dotenv-rails', groups: [:development, :test]
-gem 'rails',             '~> 6.0.0'
-gem "puma",              '>= 3.12.3'
-gem 'sass-rails',        '~> 6.0'
-gem 'webpacker',         '~> 4.0'
-gem 'turbolinks',        '~> 5'
-gem 'jbuilder',          '~> 2.7'
-gem 'bootsnap',          '>= 1.4.2', require: false
-gem 'bulma-rails',       '~> 0.7.5'
-gem 'sitemap_generator', '~> 6.0', '>= 6.0.2'
-gem 'bcrypt',            '~> 3.1', '>= 3.1.13'
-gem 'pg',                '~> 1.1', '>= 1.1.4'
-gem "aws-sdk-s3",        require: false
-gem 'image_processing',  '~> 1.2'
-gem 'will_paginate',     '~> 3.2', '>= 3.2.1'
-gem "nokogiri",          '>= 1.10.8'
+gem "rails",             "~> 8.1.4"
+gem "puma",              "~> 8.1"
+gem "propshaft",         "~> 1.3"
+gem "importmap-rails",   "~> 2.2"
+gem "turbo-rails",       "~> 2.0"
+gem "dartsass-rails",    "~> 0.5"
+gem "bulma-rails",       "~> 1.0"
+gem "jbuilder",          "~> 2.15"
+gem "bootsnap",          "~> 1.26", require: false
+gem "sitemap_generator", "~> 7.1"
+gem "bcrypt",            "~> 3.1"
+gem "pg",                "~> 1.7"
+gem "aws-sdk-s3",        "~> 1.246", require: false
+gem "image_processing",  "~> 2.2"
+gem "ruby-vips",         "~> 2.3" # image_processing 2 no longer pulls in its processor
+gem "will_paginate",     "~> 4.0"
+gem "nokogiri",          "~> 1.19"
 
 # Use Redis adapter to run Action Cable in production
-# gem 'redis', '~> 4.0'
+# gem "redis", "~> 4.0"
 
 group :development, :test do
-  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
+  gem "dotenv-rails",    "~> 3.2"
+  gem "debug", platforms: %i[mri windows], require: "debug/prelude"
+  gem "bundler-audit",   "~> 0.9", require: false
 end
 
 group :development do
-  gem 'web-console',           '>= 3.3.0'
-  gem 'listen',                '>= 3.0.5', '< 3.2'
-  gem 'spring'
-  gem 'spring-watcher-listen', '~> 2.0.0'
+  gem "web-console",     "~> 4.3"
 end
 
 group :test do
-  gem 'rails-controller-testing', '~> 1.0', '>= 1.0.4'
-  gem 'capybara',                 '>= 2.15'
-  gem 'selenium-webdriver'
-  gem 'webdrivers'
-end
-
-group :production do
+  gem "rails-controller-testing", "~> 1.0"
+  gem "capybara",                 "~> 3.40"
+  gem "selenium-webdriver",       "~> 4.54"
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+gem "tzinfo-data", platforms: %i[windows jruby]

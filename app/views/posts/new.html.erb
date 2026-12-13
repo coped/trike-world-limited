@@ -7,7 +7,7 @@
 </nav>
 <div class="container column is-8">
     <h1 class="is-size-1 subtitle has-text-centered">New Post</h1>
-    <%= form_with(model: @post, local: true) do |f| %>
+    <%= form_with(model: @post) do |f| %>
         <div class="field">
             <%= f.label :title, class: "label" %>
             <div class="control">

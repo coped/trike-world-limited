@@ -15,7 +15,7 @@ class UsersController < ApplicationController
       flash[:info] = "Account settings updated"
       redirect_to edit_user_path(@user)
     else
-      render 'users/edit'
+      render 'users/edit', status: :unprocessable_entity
     end
   end
 

@@ -1,18 +1,35 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS and SCSS file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS/SCSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
-$family-primary: 'Lora', serif;
-@import "bulma";
- 
+// Compiled by dartsass-rails (bin/rails dartsass:build) into app/assets/builds/application.css.
+//
+// Bulma 1.0 ships light and dark themes. The layout sets data-theme="light" on
+// <html> so the site keeps its light look regardless of the OS colour scheme.
+//
+// Bulma 1.0 also tinted its greys blue and changed several brand colours. The
+// values below restore the Bulma 0.7 palette the site was designed with.
+@use "bulma_sass" with (
+  $family-primary: ("Lora", serif),
+
+  $scheme-h: 0,
+  $scheme-s: 0%,
+  $black: hsl(0, 0%, 4%),
+  $black-bis: hsl(0, 0%, 7%),
+  $black-ter: hsl(0, 0%, 14%),
+  $grey-darker: hsl(0, 0%, 21%),
+  $grey-dark: hsl(0, 0%, 29%),
+  $grey: hsl(0, 0%, 48%),
+  $grey-light: hsl(0, 0%, 71%),
+  $grey-lighter: hsl(0, 0%, 86%),
+  $grey-lightest: hsl(0, 0%, 93%),
+  $white-ter: hsl(0, 0%, 96%),
+  $white-bis: hsl(0, 0%, 98%),
+  $white: hsl(0, 0%, 100%),
+
+  $blue: hsl(217, 71%, 53%),
+  $cyan: hsl(204, 86%, 53%),
+  $green: hsl(141, 71%, 48%),
+  $yellow: hsl(48, 100%, 67%),
+  $red: hsl(348, 100%, 61%)
+);
+
+@use "layout";
+@use "posts";
+@use "static_pages";

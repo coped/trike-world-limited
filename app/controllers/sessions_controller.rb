@@ -12,13 +12,13 @@ class SessionsController < ApplicationController
       redirect_to(posts_path)
     else
       flash.now[:warning] = "Incorrect email / password combination."
-      render "new"
+      render "new", status: :unprocessable_entity
     end
   end
 
   def destroy
     log_out if logged_in?
-    redirect_to posts_path
+    redirect_to posts_path, status: :see_other
   end
 
   private

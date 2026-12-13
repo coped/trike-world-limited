@@ -21,7 +21,7 @@
                     <div class="dropdown-content">
                         <%= link_to("Account settings", edit_user_path(current_user), class: "dropdown-item") %>
                         <hr class="dropdown-divider">
-                        <%= link_to("Log out", logout_path, method: :delete, class: "dropdown-item") %>
+                        <%= button_to("Log out", logout_path, method: :delete, class: "dropdown-item") %>
                     </div>
                 </div>
             </div>

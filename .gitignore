@@ -15,17 +15,12 @@
 
 
 /public/assets
-.byebug_history
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
 
-/public/packs
-/public/packs-test
-/node_modules
-/yarn-error.log
-yarn-debug.log*
-.yarn-integrity
+/app/assets/builds/*
+!/app/assets/builds/.keep
 
 # Ignore environment variables file
 .env
@@ -35,3 +30,6 @@ trike-features.todo
 
 # Ignore locally uploaded images
 /storage
+
+_bmad/
+_bmad-output/

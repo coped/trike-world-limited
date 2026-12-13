@@ -23,7 +23,7 @@ class PostsController < ApplicationController
       redirect_to posts_path
     else
       flash.now[:warning] = @post.errors.full_messages.to_sentence
-      render 'posts/new'
+      render 'posts/new', status: :unprocessable_entity
     end
   end
 
@@ -36,7 +36,7 @@ class PostsController < ApplicationController
       redirect_to posts_path
     else
       flash.now[:warning] = @post.errors.full_messages.to_sentence
-      render 'posts/edit'
+      render 'posts/edit', status: :unprocessable_entity
     end
   end
 
@@ -44,7 +44,7 @@ class PostsController < ApplicationController
     @post.image.purge
     @post.destroy
     flash[:info] = "'#{@post.title}' was deleted."
-    redirect_to posts_path
+    redirect_to posts_path, status: :see_other
   end
 
   private
