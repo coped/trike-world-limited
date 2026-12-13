@@ -33,4 +33,5 @@ trike-features.todo
 
 .claude/worktrees
 
-_bmad-output/
+/_bmad-output/*
+!/_bmad-output/.keep
