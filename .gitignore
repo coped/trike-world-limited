@@ -4,32 +4,27 @@
 # or operating system, you probably want to add a global ignore instead:
 #   git config --global core.excludesfile '~/.gitignore_global'
 
-# Ignore bundler config.
-/.bundle
+# Dependencies
+/node_modules
 
-# Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
-!/log/.keep
-!/tmp/.keep
+# Next.js build output
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
 
+# Vercel
+.vercel
 
-/public/assets
+# Logs
+npm-debug.log*
 
-# Ignore master key for decrypting credentials and more.
-/config/master.key
-
-/app/assets/builds/*
-!/app/assets/builds/.keep
-
-# Ignore environment variables file
+# Ignore environment variables files
 .env
+.env*.local
 
 # Ignore features.todo list
 trike-features.todo
-
-# Ignore locally uploaded images
-/storage
 
 .claude/worktrees
 

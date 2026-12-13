@@ -1,0 +1,33 @@
+// Bulma 1.0 differs from the 0.7 look in a few places this site relies on.
+
+// The mobile navbar menu stayed light, even under a dark navbar, with a
+// link-coloured dropdown arrow; the burger itself was white.
+@media screen and (max-width: 1023px) {
+  .navbar.is-dark {
+    --bulma-navbar-burger-color: var(--bulma-white);
+
+    .navbar-menu {
+      background-color: var(--bulma-scheme-main);
+
+      .navbar-item,
+      .navbar-link {
+        color: var(--bulma-text);
+      }
+
+      .navbar-link:not(.is-arrowless)::after {
+        border-color: var(--bulma-link);
+      }
+    }
+  }
+}
+
+// The current breadcrumb item was dark text, not link-coloured.
+.breadcrumb {
+  --bulma-breadcrumb-item-active-color: var(--bulma-text-strong);
+}
+
+// Log out is a small form (a Server Action) inside the Account dropdown; line
+// its button up with the "Account settings" link above it.
+.dropdown-content .logout-form .dropdown-item {
+  text-align: left;
+}
