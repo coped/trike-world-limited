@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FacebookButton from "@/components/FacebookButton";
 import { fullTitle } from "@/lib/title";
 
 export const metadata: Metadata = { title: fullTitle("Contact") };
@@ -14,8 +15,8 @@ export default function ContactPage() {
 
       <section className="section">
         <div className="container has-text-centered">
-          <p className="is-size-5">Please call for information at:</p>
-          <p className="is-size-5">(520) 366-1847</p>
+          <p className="is-size-5 mb-4">Please message me on Facebook for information:</p>
+          <FacebookButton />
         </div>
       </section>
 
