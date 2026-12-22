@@ -17,8 +17,6 @@ export default defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "_bmad/**",
-    "_bmad-output/**",
     ".claude/**",
   ]),
 ]);
