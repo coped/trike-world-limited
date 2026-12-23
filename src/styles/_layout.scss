@@ -21,17 +21,6 @@
   }
 }
 
-// The current breadcrumb item was dark text, not link-coloured.
-.breadcrumb {
-  --bulma-breadcrumb-item-active-color: var(--bulma-text-strong);
-}
-
-// Log out is a small form (a Server Action) inside the Account dropdown; line
-// its button up with the "Account settings" link above it.
-.dropdown-content .logout-form .dropdown-item {
-  text-align: left;
-}
-
 // Bulma's grey for menu labels is 4.29:1 on white, under the 4.5:1 minimum.
 .menu {
   --bulma-menu-label-color: var(--bulma-text);

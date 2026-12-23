@@ -7,10 +7,10 @@ import { PUBLIC_PATHS, SITE_URL, pageMetadata } from "./site";
 
 const APP_DIR = fileURLToPath(new URL("../app", import.meta.url));
 
-/** The routes of every page.tsx outside the development-only (blog) group. */
+/** The routes of every page.tsx. */
 const publicRoutes = readdirSync(APP_DIR, { recursive: true, encoding: "utf8" })
   .map((file) => file.replaceAll("\\", "/"))
-  .filter((file) => /(^|\/)page\.tsx$/.test(file) && !file.startsWith("(blog)/"))
+  .filter((file) => /(^|\/)page\.tsx$/.test(file))
   .map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`);
 
 describe("site addresses", () => {
