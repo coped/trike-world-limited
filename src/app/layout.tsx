@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </section>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
