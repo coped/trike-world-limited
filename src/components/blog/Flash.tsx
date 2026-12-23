@@ -21,12 +21,12 @@ export default function Flash({
   }, [fromCookie, messages]);
 
   return (
-    <div id="flash-messages" className="container center">
+    <div id="flash-messages" className="container center" role="status">
       <ul>
         {messages.map(([type, message], index) => (
-          <span key={index} className={`tag is-large is-${type}`}>
-            <li>{message}</li>
-          </span>
+          <li key={index} className={`tag is-large is-${type}`}>
+            {message}
+          </li>
         ))}
       </ul>
     </div>

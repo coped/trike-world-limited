@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import { fullTitle } from "@/lib/title";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: fullTitle("Twin Turbo") };
+export const metadata = pageMetadata("Twin Turbo", "/galleries/twin-turbo");
 
 export default function TwinTurboGalleryPage() {
   return (

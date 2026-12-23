@@ -27,6 +27,7 @@ export default function LoginView({ flash }: { flash: FlashMessage[] }) {
                   type="email"
                   id="login_email"
                   name="email"
+                  autoComplete="email"
                   defaultValue={state.email}
                 />
               </div>
@@ -37,7 +38,13 @@ export default function LoginView({ flash }: { flash: FlashMessage[] }) {
                 Password
               </label>
               <div className="control">
-                <input className="input" type="password" id="login_password" name="password" />
+                <input
+                  className="input"
+                  type="password"
+                  id="login_password"
+                  name="password"
+                  autoComplete="current-password"
+                />
               </div>
             </div>
 

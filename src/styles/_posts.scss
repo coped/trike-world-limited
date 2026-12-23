@@ -52,3 +52,23 @@
       height: 1%; }
     *:first-child + html .digg_pagination {
       overflow: hidden; }
+
+// Bulma opens a hoverable dropdown for the mouse only; open it for the keyboard too.
+.dropdown.is-hoverable:focus-within .dropdown-menu {
+  display: block;
+}
+
+// White on the site's link blue and danger red is under the 4.5:1 minimum
+// contrast, so use a darker shade of each behind text.
+.button.is-link {
+  --bulma-button-background-l: 45%;
+}
+
+.button.is-danger {
+  --bulma-button-background-l: 42%;
+}
+
+.tag.is-danger,
+.notification.is-danger {
+  background-color: hsl(348, 100%, 42%);
+}

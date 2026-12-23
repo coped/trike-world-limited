@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import { fullTitle } from "@/lib/title";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: fullTitle("Red Trike") };
+export const metadata = pageMetadata("Red Trike", "/galleries/red-trike");
 
 export default function RedTrikeGalleryPage() {
   return (

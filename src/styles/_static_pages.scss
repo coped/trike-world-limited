@@ -32,3 +32,9 @@
 .facebook-footer-logo {
     width: 20rem;
 }
+
+// Let side-by-side photos shrink to fit their row instead of overflowing it.
+.columns > img.column {
+    min-width: 0;
+    align-self: flex-start;
+}

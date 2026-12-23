@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
-import { fullTitle } from "@/lib/title";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: fullTitle("Home") };
+export const metadata = pageMetadata("Home", "/");
 
 export default function HomePage() {
   return (
     <>
       <section className="section">
-        <div className="container center ">
+        <h1 className="container center">
           <img
             src="https://trikeworldlimited.s3-us-west-1.amazonaws.com/misc/trikeworldltd-logo.png"
-            style={{ maxWidth: "40rem" }}
+            style={{ maxWidth: "min(40rem, 100%)" }}
             alt="Trike World Ltd."
           />
-        </div>
+        </h1>
       </section>
 
       <section className="section">
@@ -29,7 +28,7 @@ export default function HomePage() {
         <div className="container center">
           <img
             src="https://trikeworldlimited.s3-us-west-1.amazonaws.com/home_images/IMG_0101-1200x900-comp.jpg"
-            style={{ maxWidth: "1100px" }}
+            style={{ maxWidth: "min(1100px, 100%)" }}
             alt="JR sitting on his rolling chassis"
           />
         </div>
@@ -48,7 +47,7 @@ export default function HomePage() {
         <div className="container center">
           <img
             src="https://trikeworldlimited.s3-us-west-1.amazonaws.com/home_images/20180712_111632-1200x675-comp.jpg"
-            style={{ maxWidth: "1100px" }}
+            style={{ maxWidth: "min(1100px, 100%)" }}
             alt="Early trike chassis mockup"
           />
         </div>

@@ -23,8 +23,12 @@ export default function PostCard({
           </div>
           {post.imageUrl && (
             <div className="card-image has-text-centered">
-              <a href={post.imageUrl}>
-                <img src={post.imageUrl} style={{ maxWidth: "1000px", maxHeight: "1000px" }} alt="" />
+              <a href={post.imageUrl} aria-label={`Photo from the post "${post.title}"`}>
+                <img
+                  src={post.imageUrl}
+                  style={{ maxWidth: "min(1000px, 100%)", maxHeight: "1000px" }}
+                  alt=""
+                />
               </a>
             </div>
           )}

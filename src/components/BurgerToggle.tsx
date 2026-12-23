@@ -19,18 +19,18 @@ export default function BurgerToggle({ target }: { target: string }) {
   }, [active, target]);
 
   return (
-    <a
-      role="button"
+    <button
+      type="button"
       className={`navbar-burger burger${active ? " is-active" : ""}`}
-      aria-label="menu"
+      aria-label="Menu"
       aria-expanded={active}
-      data-target={target}
+      aria-controls={target}
       onClick={() => setOpenOn(active ? null : pathname)}
     >
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
-    </a>
+    </button>
   );
 }

@@ -36,7 +36,11 @@ export default function EditPostView({
       <div className={`container columns ${post.imageUrl ? "" : "center"} level`}>
         {post.imageUrl && (
           <div className="column is-4 level-left">
-            <img src={post.imageUrl} style={{ maxWidth: "450px", maxHeight: "450px" }} alt="" />
+            <img
+              src={post.imageUrl}
+              style={{ maxWidth: "min(450px, 100%)", maxHeight: "450px" }}
+              alt=""
+            />
           </div>
         )}
         <div className="column is-8">

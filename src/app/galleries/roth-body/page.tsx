@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import { fullTitle } from "@/lib/title";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: fullTitle("Roth Body") };
+export const metadata = pageMetadata("Roth Body", "/galleries/roth-body");
 
 export default function RothBodyGalleryPage() {
   return (
