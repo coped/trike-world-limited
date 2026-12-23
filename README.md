@@ -15,12 +15,6 @@ npm test        # Vitest
 npm run build   # lint, then a production build
 ```
 
-In `next dev` the site also has a mock blog at `/posts`, with log in, posts and
-account settings. It keeps its users and posts in memory, so every change is lost
-when the dev server restarts. Log in as `example@user.com` or `another@user.com`,
-both with the password `foobar`. Production builds leave the blog out: its pages
-return 404 and the navbar has no Blog link.
-
 ### Deployment
 The site is hosted on [Vercel](https://vercel.com/), which detects Next.js and runs
 `npm run build`. There is no database and no environment variable to set. Images
