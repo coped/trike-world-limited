@@ -11,10 +11,8 @@ export const metadata: Metadata = {
   ...seoMetadata,
   title: fullTitle(),
   icons: {
-    icon: {
-      url: "https://trikeworldlimited.s3-us-west-1.amazonaws.com/misc/favicon.ico",
-      type: "image/x-icon",
-    },
+    icon: { url: "/favicon.ico", type: "image/x-icon" },
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -27,6 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SeoMarkup />
       </head>
       <body className="has-navbar-fixed-top">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
         <Banner />
         <section className="section">
@@ -34,9 +35,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="column is-2">
               <GalleryMenu />
             </div>
-            <div className="column is-10">
+            <main id="main-content" className="column is-10" tabIndex={-1}>
               <div className="container">{children}</div>
-            </div>
+            </main>
           </div>
         </section>
         <Footer />

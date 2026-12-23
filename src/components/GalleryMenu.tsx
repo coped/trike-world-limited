@@ -48,8 +48,13 @@ const GALLERIES = [
  */
 export default function GalleryMenu() {
   return (
-    <aside className="menu has-text-centered is-hidden-mobile">
-      <h3 className="is-size-3">Galleries</h3>
+    <aside
+      className="menu has-text-centered is-hidden-mobile"
+      aria-labelledby="gallery-menu-heading"
+    >
+      <h2 id="gallery-menu-heading" className="is-size-3">
+        Galleries
+      </h2>
       {GALLERIES.map((gallery) => (
         <Fragment key={gallery.href}>
           <hr />

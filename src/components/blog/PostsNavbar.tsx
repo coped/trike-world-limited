@@ -16,7 +16,7 @@ export default function PostsNavbar({ userId, welcome }: { userId: number; welco
             </Link>{" "}
             <div className="dropdown is-hoverable">
               <div className="dropdown-trigger">
-                <button className="button" aria-haspopup="true" aria-controls="dropdown-menu">
+                <button type="button" className="button" aria-controls="dropdown-menu">
                   <span>Account</span>
                   <span className="icon is-small">
                     <img
@@ -27,7 +27,7 @@ export default function PostsNavbar({ userId, welcome }: { userId: number; welco
                   </span>
                 </button>
               </div>
-              <div className="dropdown-menu" id="dropdown-menu" role="menu">
+              <div className="dropdown-menu" id="dropdown-menu">
                 <div className="dropdown-content">
                   <Link href={`/users/${userId}/edit`} className="dropdown-item">
                     Account settings

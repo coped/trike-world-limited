@@ -26,8 +26,9 @@ The site is hosted on [Vercel](https://vercel.com/), which detects Next.js and r
 `npm run build`. There is no database and no environment variable to set. Images
 are served from the existing S3 bucket.
 
-The SEO markup, `sitemap.xml.gz` and `robots.txt` still point at
-`trikeworldlimited.herokuapp.com`. Update them once the new domain is known.
+The site lives at https://www.trike-world-limited.com. That address is set once, as
+`SITE_URL` in `src/lib/site.ts`; the canonical links, `sitemap.xml`, `robots.txt` and
+structured data all use it. Add new public pages to `PUBLIC_PATHS` in the same file.
 
 ### Author
 Dennis Cope, https://coped.dev

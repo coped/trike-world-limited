@@ -35,12 +35,12 @@ export default function UserSettingsView({
         <div className="column is-8">
           {errors.length > 0 && (
             <div id="error-messages" className="container center">
-              <div className="notification is-danger">
-                <h4 className="is-size-4 center">
+              <div className="notification is-danger" role="alert">
+                <h2 className="is-size-4 center">
                   <strong>
                     {errors.length} {errors.length === 1 ? "error" : "errors"} occurred:
                   </strong>
-                </h4>
+                </h2>
                 <ul>
                   {errors.map((error) => (
                     <li key={error}>{error}</li>

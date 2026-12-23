@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import FacebookButton from "@/components/FacebookButton";
-import { fullTitle } from "@/lib/title";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: fullTitle("Contact") };
+export const metadata = pageMetadata("Contact", "/contact");
 
 export default function ContactPage() {
   return (
