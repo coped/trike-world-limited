@@ -17,6 +17,17 @@ test.describe("Root layout", () => {
     await expect(page.getByRole("main")).toBeFocused();
   });
 
+  for (const { name, script } of [
+    { name: "Vercel Web Analytics", script: "/_vercel/insights/script.js" },
+    { name: "Vercel Speed Insights", script: "/_vercel/speed-insights/script.js" },
+  ]) {
+    test(`loads ${name}`, async ({ page }) => {
+      const request = page.waitForRequest((candidate) => candidate.url().endsWith(script));
+      await page.goto("/");
+      await request;
+    });
+  }
+
   test.describe("in a dark colour scheme", () => {
     test.use({ colorScheme: "dark" });
 

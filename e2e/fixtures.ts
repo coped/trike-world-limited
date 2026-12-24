@@ -8,11 +8,12 @@ const PHOTO =
 
 /**
  * Keeps the tests off the internet: S3 photos become a placeholder, and Google
- * Fonts and Analytics get empty replies, so no test run is counted as a visit.
+ * Fonts and the analytics scripts get empty replies, so no run is counted as a visit.
  */
 export async function stubExternalRequests(context: BrowserContext): Promise<void> {
   await context.route(
-    (url) => url.hostname !== "localhost",
+    // Vercel serves its analytics scripts from the site's own address.
+    (url) => url.hostname !== "localhost" || url.pathname.startsWith("/_vercel/"),
     (route) => {
       switch (route.request().resourceType()) {
         case "image":

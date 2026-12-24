@@ -18,8 +18,8 @@ npm run build     # lint, then a production build
 
 The Playwright tests in `e2e/` have one file per component. They run in Chromium, which
 needs downloading once with `npx playwright install chromium`, against a production build
-that Playwright makes and serves itself. Photos, fonts and Google Analytics are stubbed,
-so the tests don't check that the S3 images exist. To run one file, pass its name after
+that Playwright makes and serves itself. Photos, fonts and analytics are stubbed, so the
+tests don't check that the S3 images exist. To run one file, pass its name after
 `npm run test:e2e --`.
 
 ### Deployment
