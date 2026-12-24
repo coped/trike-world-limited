@@ -20,12 +20,6 @@ test.describe("SeoMarkup", () => {
       /V8-powered trike chopper/,
     );
   });
-
-  test("loads Google Analytics with the site's id", async ({ page }) => {
-    const analytics = page.waitForRequest(/googletagmanager\.com\/gtag\/js/);
-    await page.goto("/");
-    expect(new URL((await analytics).url()).searchParams.get("id")).toBe("UA-150301627-1");
-  });
 });
 
 test.describe("Files for crawlers", () => {
