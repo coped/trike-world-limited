@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { FACEBOOK_URL, SITE_URL } from "@/lib/site";
-
-const GA_ID = "UA-150301627-1";
 
 const S3 = "https://trikeworldlimited.s3-us-west-1.amazonaws.com";
 
@@ -36,27 +33,12 @@ export const seoMetadata: Metadata = {
     "Trike World Limited is helping people build the V8-powered trike chopper motorcycles they've always dreamed of. Contact Dennis Cope for information today.",
 };
 
-/** Google Analytics (gtag.js) and the JSON-LD structured data. */
+/** The JSON-LD structured data. */
 export default function SeoMarkup() {
   return (
-    <>
-      {/* Global site tag (gtag.js) - Google Analytics */}
-      <Script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', '${GA_ID}');`}
-      </Script>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+    />
   );
 }
