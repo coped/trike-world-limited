@@ -22,12 +22,6 @@ that Playwright makes and serves itself. Photos, fonts and Google Analytics are 
 so the tests don't check that the S3 images exist. To run one file, pass its name after
 `npm run test:e2e --`.
 
-In `next dev` the site also has a mock blog at `/posts`, with log in, posts and
-account settings. It keeps its users and posts in memory, so every change is lost
-when the dev server restarts. Log in as `example@user.com` or `another@user.com`,
-both with the password `foobar`. Production builds leave the blog out: its pages
-return 404 and the navbar has no Blog link.
-
 ### Deployment
 The site is hosted on [Vercel](https://vercel.com/), which detects Next.js and runs
 `npm run build`. There is no database and no environment variable to set. Images
