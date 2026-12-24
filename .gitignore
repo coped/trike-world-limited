@@ -27,3 +27,7 @@ npm-debug.log*
 trike-features.todo
 
 .claude/worktrees
+
+# Playwright
+/test-results/
+/playwright-report/
