@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { blogEnabled } from "@/lib/blog/flags";
 import BurgerToggle from "./BurgerToggle";
 
 export default function Navbar() {
@@ -33,11 +32,6 @@ export default function Navbar() {
           <Link href="/contact" className="navbar-item">
             Contact
           </Link>
-          {blogEnabled() && (
-            <Link href="/posts" className="navbar-item">
-              Blog
-            </Link>
-          )}
 
           <div className="navbar-item has-dropdown is-hoverable">
             <a className="navbar-link">Galleries</a>

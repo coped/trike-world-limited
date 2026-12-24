@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </section>
         <Footer />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
