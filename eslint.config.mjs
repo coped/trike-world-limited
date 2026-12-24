@@ -18,5 +18,7 @@ export default defineConfig([
     "build/**",
     "next-env.d.ts",
     ".claude/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
