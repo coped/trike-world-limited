@@ -19,3 +19,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Git
 
 Prefer merges over rebases. To bring a branch up to date, merge its base branch into it (for example, `git merge origin/dev`) instead of rebasing. Only rebase when the user asks for it.
+
+Open pull requests against `dev`, not the default branch `master`: pass `--base dev` to `gh pr create`. Only target `master` when the user asks for it, such as to release `dev`.
